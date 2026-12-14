@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://user:password@db/kisii_library
+      - JWT_SECRET_KEY=your-secret-key-change-in-production
+      - MPESA_ENVIRONMENT=sandbox
+      - STUDENT_REGISTRY_MODE=mock
+    depends_on:
+      - db
+    volumes:
+      - .:/code
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: kisii_library
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:
